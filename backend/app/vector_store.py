@@ -71,7 +71,19 @@ class VectorStore:
         log.debug("vector_added", id=rec_id, doc_id=doc_id)
 
     async def search(self, query_embedding: list[float], top_k: int = 5,
-                     doc_ids: list[str] = None, metadata_filter: dict = None) -> list[dict]:
+                     doc_ids: list[str] | None = None, metadata_filter: dict | None = None) -> list[dict]:
+        """
+        Search for nearest neighbors to the query embedding.
+
+        Args:
+            query_embedding: Query vector for cosine similarity search.
+            top_k: Number of top results to return (default 5).
+            doc_ids: Optional list of document IDs to filter search to specific documents.
+            metadata_filter: Optional dict of metadata key-value pairs to filter by.
+
+        Returns:
+            List of result dicts with id, text, score, doc_id, and metadata.
+        """
         await self._init_db()
         # Build WHERE clause for optional filters
         where_conditions = []
