@@ -19,6 +19,8 @@ class VectorRecord:
 
 
 def cosine_similarity(a: list[float], b: list[float]) -> float:
+    if len(a) != len(b):
+        raise ValueError(f"Vector dimension mismatch: a has {len(a)} dimensions, b has {len(b)} dimensions")
     dot = sum(x * y for x, y in zip(a, b))
     norm_a = math.sqrt(sum(x * x for x in a))
     norm_b = math.sqrt(sum(x * x for x in b))
