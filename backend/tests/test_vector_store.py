@@ -29,8 +29,8 @@ class TestCosineSimilarity:
     def test_different_dimensions_handled(self):
         a = [1.0, 2.0, 3.0]
         b = [1.0, 2.0]
-        result = cosine_similarity(a, b)
-        assert abs(result - expected) < 1e-10
+        with pytest.raises(ValueError, match="Vector dimension mismatch"):
+            cosine_similarity(a, b)
 
 
 class TestVectorStore:
