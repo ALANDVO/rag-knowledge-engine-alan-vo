@@ -17,7 +17,7 @@ class TestCosineSimilarity:
 
     def test_opposite_vectors_returns_negative_one(self):
         a = [1.0, 2.0]
-        b = [-2.0, -1.0]
+        b = [-1.0, -2.0]
         result = cosine_similarity(a, b)
         assert abs(result - (-1.0)) < 1e-10
 
